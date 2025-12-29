@@ -22,10 +22,11 @@ async function mockProcess() {
 
 async function runTest() {
 	const timeout = 1000; // 1 second timeout
-	console.log(`Starting predictive timeout test with ${timeout}ms limit...`);
+	const buffer = 200;   // 200ms buffer
+	console.log(`Starting predictive timeout test with ${timeout}ms limit and ${buffer}ms buffer...`);
 
 	try {
-		const result = await predictiveTimeout(mockProcess, timeout);
+		const result = await predictiveTimeout(mockProcess, timeout, { bufferMs: buffer });
 		console.log('Test finished:', result);
 		if (!result.finished) {
 			console.log('Note: The process was stopped early by the predictive timeout.');
@@ -35,6 +36,4 @@ async function runTest() {
 	} catch (err) {
 		console.error('Test failed:', err);
 	}
-}
-
-runTest();
+} runTest();
