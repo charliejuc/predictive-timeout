@@ -31,12 +31,13 @@ async function predictiveTimeout(processFn, timeoutMs, options = {}) {
 		// If the process indicates it's finished, exit the loop
 		if (hasMore === false || hasMore === null) {
 			finished = true;
+			break;
 		}
 
 		const elapsed = performance.now() - startTime;
 		const estimatedTotalTime = elapsed + maxExecutionTime + bufferMs;
 		canFitAnotherIteration = estimatedTotalTime <= timeoutMs;
-	} while (!finished && canFitAnotherIteration);
+	} while (canFitAnotherIteration);
 
 	return {
 		finished,
